@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Public pages (`/`, `/layanan`) read data through server functions in `src/lib/public-data.functions.ts`; signed-in pages under `src/routes/_authenticated/` use the browser client with row-level security. Why: public pages are server-rendered without a session.
+- Booking rules (opening hours, no overlap, no past times) are enforced by the `validate_booking` database trigger; `src/lib/slots.ts` mirrors them only to hide unavailable times. Why: the browser cannot be trusted to enforce them.
+- The salon's clock is `Asia/Makassar` in both the trigger and `src/lib/slots.ts`; change both together.
